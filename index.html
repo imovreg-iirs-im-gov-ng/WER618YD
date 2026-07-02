@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Vehicle Information</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    background-image: url('background.png'); /* Your highway image */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    padding:20px;
+}
+
+.modal{
+    width:100%;
+    max-width:620px;
+    background:#fff;
+    border-radius:8px;
+    box-shadow:0 10px 30px rgba(0,0,0,.3);
+    overflow:hidden;
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px;
+    border-bottom:1px solid #eee;
+}
+
+.header h1{
+    font-size:22px;
+    font-weight:700;
+    color:#222;
+}
+
+.close{
+    font-size:38px;
+    color:#444;
+    cursor:pointer;
+}
+
+.content{
+    padding:15px;
+}
+
+/* --- MAIN NUMBER PLATE STYLING (DESKTOP) --- */
+.plate {
+    text-align:center;
+    margin-bottom:25px;
+    position: relative;
+    display: inline-block;
+    width: 100%;
+}
+
+.plate img {
+    width:340px;
+    max-width:100%;
+    display: block;
+    margin: 0 auto;
+}
+
+.plate-number-text {
+    position: absolute;
+    font-size: 54px; /* Big, bold look from your design sample */
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 900; /* Ultra bold thickness */
+    color: #0000ff; 
+    letter-spacing: 4px;
+    top: 55%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.info-row{
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    margin-bottom:15px;
+}
+
+.info-title{
+    font-size:16px;
+    font-weight:700;
+    color:#222;
+}
+
+.active-bar{
+    width:100%;
+    background:#31c27c;
+    color:#fff;
+    text-align:center;
+    padding:15px;
+    border-radius:4px;
+    font-size:22px;
+    font-weight:bold;
+    margin:15px 0;
+}
+
+.pin-title{
+    font-size:18px;
+    font-weight:bold;
+    margin-bottom:10px;
+}
+
+.pin-box{
+    background:#7c8195;
+    color:#fff;
+    padding:15px;
+    border-radius:4px;
+    text-align:center;
+    word-break:break-word;
+}
+
+.section{
+    margin-top:25px;
+}
+
+.section h2{
+    font-size:18px;
+    margin-bottom:10px;
+}
+
+.badge{
+    display:inline-block;
+    background:#2ec27e;
+    color:#fff;
+    padding:10px 15px;
+    border-radius:4px;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+.owner{
+    margin-top:25px;
+    border-top:1px solid #eee;
+    border-bottom:1px solid #eee;
+    padding:20px 0;
+}
+
+.owner-name{
+    margin-top:10px;
+    color:#8d8d8d;
+    font-size:26px;
+    font-weight:bold;
+}
+
+/* --- MAIN CHASSIS STYLING (DESKTOP) --- */
+.vehicle-image {
+    text-align:center;
+    margin:20px 0;
+    position: relative;
+    max-width:520px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.vehicle-image img {
+    width:100%;
+    display: block;
+}
+
+.chassis-bubble-text {
+    position: absolute;
+    top: 50%; /* Shifted down to look exactly like the reference image layout */
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 26px; /* Scaled up to stretch across the car area */
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    color: #4a4a4a; /* Classic dark charcoal grey style */
+    letter-spacing: 5px;
+    white-space: nowrap;
+    z-index: 5;
+}
+
+.vehicle-box{
+    background:#f2f2f2;
+    border-radius:18px;
+    padding:15px;
+}
+
+.row{
+    display:flex;
+    justify-content:space-between;
+    padding:18px 10px;
+    border-bottom:1px solid #ddd;
+}
+
+.row:last-child{
+    border-bottom:none;
+}
+
+.left{
+    font-weight:700;
+    color:#333;
+}
+
+.right{
+    color:#666;
+}
+
+/* --- MOBILE STYLING (WHAT YOU SEE IN YOUR SCREENSHOT) --- */
+@media(max-width:600px){
+
+.info-row{
+    flex-direction:column;
+}
+
+.owner-name{
+    font-size:20px;
+}
+
+.plate-number-text {
+    font-size: 13.5vw; /* Keeps plate text big on phones */
+    font-weight: 900;
+letter-spacing: 0.5vw;
+}
+
+.chassis-bubble-text {
+    font-size: 4.8vw; /* Keeps chassis text bold and readable on phones */
+    letter-spacing: 1.2vw;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="modal">
+
+<div class="header">
+<h1>Vehicle Information</h1>
+<div class="close">&times;</div>
+</div>
+
+<div class="content">
+
+<div class="plate">
+    <img src="plate.png" alt="Plate">
+    <div class="plate-number-text">WER618YD</div>
+</div>
+
+<div class="info-row">
+<div class="info-title">
+Vehicle License Status
+</div>
+
+<div class="info-title">
+Expiry Date: Tuesday June 23, 2027
+</div>
+</div>
+
+<div class="active-bar">
+ACTIVE
+</div>
+
+<div class="pin-title">
+Valid Document PIN
+</div>
+
+<div class="pin-box">
+VMS-REN-68C8862C-C2A2626-01DFDF5
+</div>
+
+<div class="section">
+<h2>License & Expirations</h2>
+
+<div style="color:#777;">
+Hackney Status
+</div>
+
+<div class="badge">
+Active
+</div>
+
+<div style="margin-top:15px;color:#666;">
+Hackney Expiry Date Wednesday June 24, 2027
+</div>
+</div>
+
+<div class="owner">
+<h2>Owner's Name</h2>
+
+<div class="owner-name">
+ONYIA ELIAS
+</div>
+</div>
+
+<div class="section">
+<h2>Vehicle's Information</h2>
+
+<div class="vehicle-image">
+    <img src="car.png" alt="Vehicle">
+    <div class="chassis-bubble-text">S110P15XXXXXXXXXXXXXXX</div>
+</div>
+
+<div class="vehicle-box">
+
+<div class="row">
+<div class="left">Engine Number</div>
+<div class="right">EFNS659CC</div>
+</div>
+
+<div class="row">
+<div class="left">Vehicle Make</div>
+<div class="right">Daihatsu</div>
+</div>
+
+<div class="row">
+<div class="left">Vehicle Model</div>
+<div class="right">Hijet</div>
+</div>
+
+<div class="row">
+<div class="left">Year of Manufacturer</div>
+<div class="right">2009</div>
+</div>
+
+<div class="row">
+<div class="left">Body Type</div>
+<div class="right">Bus</div>
+</div>
+
+<div class="row">
+<div class="left">Color</div>
+<div class="right">WHITE</div>
+</div>
+
+<div class="row">
+<div class="left">Engine Capacity</div>
+<div class="right">3.0-3.0</div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>
